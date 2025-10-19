@@ -1,0 +1,62 @@
+# Project Configuration
+project_name = "api-health-monitor"
+environment  = "prod"
+
+# Monitoring Configuration
+monitoring_schedule = "rate(5 minutes)"
+lambda_timeout      = 60
+lambda_memory_size  = 256
+
+# Alerting Thresholds
+latency_threshold_ms    = 2000  # 2 seconds
+error_rate_threshold    = 5     # 5%
+availability_threshold  = 95    # 95%
+
+# Notification Configuration
+notification_email = "your-email@example.com"
+slack_webhook_url  = "https://hooks.slack.com/services/YOUR/SLACK/WEBHOOK"
+
+# Multi-Region Configuration
+monitoring_regions = ["us-east-1", "eu-west-1", "ap-south-1"]
+
+# Data Retention
+cloudwatch_log_retention_days = 14
+dynamodb_ttl_days            = 90
+
+# API Endpoints to Monitor
+api_endpoints = [
+  {
+    name            = "httpbin-status"
+    url             = "https://httpbin.org/status/200"
+    method          = "GET"
+    timeout         = 30
+    expected_status = 200
+    headers         = {}
+  },
+  {
+    name            = "httpbin-delay"
+    url             = "https://httpbin.org/delay/1"
+    method          = "GET"
+    timeout         = 30
+    expected_status = 200
+    headers         = {}
+  },
+  {
+    name            = "github-api"
+    url             = "https://api.github.com/status"
+    method          = "GET"
+    timeout         = 30
+    expected_status = 200
+    headers         = {
+      "Accept" = "application/vnd.github.v3+json"
+    }
+  }
+]
+
+# Resource Tags
+tags = {
+  Project     = "api-health-monitor"
+  Environment = "prod"
+  ManagedBy   = "terraform"
+  Owner       = "cloud-engineering-team"
+}

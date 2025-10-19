@@ -1,0 +1,38 @@
+{
+  "endpoints": [
+    {
+      "name": "httpbin-status",
+      "url": "https://httpbin.org/status/200",
+      "method": "GET",
+      "timeout": 30,
+      "expected_status": 200,
+      "headers": {}
+    },
+    {
+      "name": "httpbin-delay",
+      "url": "https://httpbin.org/delay/1",
+      "method": "GET",
+      "timeout": 30,
+      "expected_status": 200,
+      "headers": {}
+    },
+    {
+      "name": "github-api",
+      "url": "https://api.github.com/status",
+      "method": "GET",
+      "timeout": 30,
+      "expected_status": 200,
+      "headers": {
+        "Accept": "application/vnd.github.v3+json"
+      }
+    },
+    {
+      "name": "jsonplaceholder-posts",
+      "url": "https://jsonplaceholder.typicode.com/posts/1",
+      "method": "GET",
+      "timeout": 30,
+      "expected_status": 200,
+      "headers": {}
+    }
+  ]
+}
